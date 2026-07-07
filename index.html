@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Up — Aqlli Salomatlik Tizimi</title>
+    <style>
+        :root {
+            --primary: #2ecc71; /* Yashil - salomatlik ramzi */
+            --secondary: #3498db; /* Ko'k - texnologiya */
+            --coin: #f1c40f; /* Oltin - Coinlar uchun */
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body { background: var(--light); color: var(--dark); }
+
+        header {
+            background: white; color: var(--dark);
+            padding: 15px 5%; display: flex;
+            justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h2 { color: var(--primary); display: flex; align-items: center; gap: 10px; }
+
+        nav a {
+            color: var(--dark); text-decoration: none;
+            margin-left: 20px; font-weight: 600; transition: .3s;
+        }
+
+        nav a:hover { color: var(--primary); }
+
+        .coin-balance {
+            background: var(--coin); padding: 5px 15px;
+            border-radius: 20px; color: #000; font-weight: bold;
+        }
+
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(46, 204, 113, 0.8), rgba(52, 152, 219, 0.8)),
+            url("https://images.unsplash.com/photo-1505751172107-573225a46320?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover; background-position: center;
+            display: flex; justify-content: center; align-items: center;
+            text-align: center; color: white;
+        }
+
+        .hero h1 { font-size: 50px; margin-bottom: 20px; }
+
+        .btn {
+            background: white; padding: 15px 35px;
+            color: var(--primary); text-decoration: none;
+            border-radius: 40px; font-size: 20px; font-weight: bold;
+            transition: .3s; display: inline-block; margin-top: 20px;
+        }
+
+        .btn:hover { transform: scale(1.05); background: var(--light); }
+
+        section { padding: 60px 10%; }
+
+        h2.section-title { text-align: center; margin-bottom: 40px; font-size: 32px; color: var(--dark); }
+
+        /* Market Style */
+        .market-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white; padding: 20px; border-radius: 15px;
+            text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .product-card img { width: 100%; height: 180px; object-fit: contain; margin-bottom: 15px; }
+
+        .price-tag { font-size: 18px; font-weight: bold; color: var(--secondary); }
+        .coin-price { color: var(--coin); font-size: 16px; margin-bottom: 15px; }
+
+        .buy-btn {
+            background: var(--primary); color: white; border: none;
+            padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%;
+        }
+
+        /* To-Do & Stats */
+        .features { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+        .feature-box { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        .todo-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px; border-bottom: 1px solid #eee;
+        }
+
+        .status-dot { width: 12px; height: 12px; border-radius: 50%; background: #e74c3c; }
+        .status-done { background: var(--primary); }
+
+        .stat-bar { height: 10px; background: #eee; border-radius: 5px; margin: 10px 0; overflow: hidden; }
+        .stat-fill { height: 100%; background: var(--primary); width: 75%; }
+
+        footer { background: var(--dark); color: white; text-align: center; padding: 30px; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🌿 Health Up</h2>
+    <nav>
+        <a href="#market">Market</a>
+        <a href="#monitoring">Monitoring</a>
+        <a href="#todo">Eslatmalar</a>
+        <span class="coin-balance">💰 550 Coin</span>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Sog'ligingizni Coinlar Bilan Boshqaring!</h1>
+        <p>Dorilarni o'z vaqtida iching, rasmga oling va bonuslarga ega bo'ling.</p>
+        <a href="#market" class="btn">Marketni Ko'rish</a>
+    </div>
+</section>
+
+<!-- Market Tizimi -->
+<section id="market">
+    <h2 class="section-title">Health Market</h2>
+    <div class="market-grid">
+        <div class="product-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/822/822143.png" alt="Dori">
+            <h3>Vitamin Complex C+</h3>
+            <p class="price-tag">45,000 so'm</p>
+            <p class="coin-price">yoki 150 Coin</p>
+            <button class="buy-btn">Sotib olish</button>
+        </div>
+        <div class="product-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2641/2641525.png" alt="Tarozi">
+            <h3>Eco-Aqlli Tarozi</h3>
+            <p class="price-tag">250,000 so'm</p>
+            <p class="coin-price">yoki 800 Coin</p>
+            <button class="buy-btn">Sotib olish</button>
+        </div>
+        <div class="product-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3028/3028557.png" alt="Dori">
+            <h3>Magniy B6</h3>
+            <p class="price-tag">35,000 so'm</p>
+            <p class="coin-price">yoki 100 Coin</p>
+            <button class="buy-btn">Sotib olish</button>
+        </div>
+    </div>
+</section>
+
+<!-- Monitoring va To-Do List -->
+<section id="monitoring" style="background: #f9f9f9;">
+    <div class="features">
+        
+        <!-- To-Do List -->
+        <div class="feature-box" id="todo">
+            <h3>💊 Bugungi dorilar</h3>
+            <br>
+            <div class="todo-item">
+                <span>09:00 - Vitamin C (Tasdiqlash kerak)</span>
+                <button style="background: var(--secondary); color: white; border:none; padding:5px 10px; border-radius:5px;">📷 Rasmga olish</button>
+            </div>
+            <div class="todo-item">
+                <span>14:00 - Magniy B6</span>
+                <div class="status-dot"></div>
+            </div>
+            <div class="todo-item">
+                <span>21:00 - Omega 3</span>
+                <div class="status-dot"></div>
+            </div>
+            <p style="margin-top:15px; font-size:14px; color: #666;">*Dorini ichib rasmga olsangiz, hisobingizga 10 Coin qo'shiladi!</p>
+        </div>
+
+        <!-- Statistika -->
+        <div class="feature-box">
+            <h3>📊 Salomatlik Statistikasi</h3>
+            <br>
+            <p>Umumiy holat: <b>Yaxshi</b></p>
+            <div class="stat-bar"><div class="stat-fill" style="width: 85%;"></div></div>
+            
+            <p>Suv ichish: 1.5L / 2L</p>
+            <div class="stat-bar"><div class="stat-fill" style="width: 60%; background: #3498db;"></div></div>
+
+            <p>Vazn nazorati (Eco-tarozi): 72 kg</p>
+            <div class="stat-bar"><div class="stat-fill" style="width: 90%; background: #f1c40f;"></div></div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p><b>Health Up</b> — O'zbekistonning barcha viloyatlarida xizmat ko'rsatadi.</p>
+    <p>© 2025 Health Up Project. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+</body>
+</html>
